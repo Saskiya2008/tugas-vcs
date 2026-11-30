@@ -4,6 +4,14 @@ def tambah(a, b):
 def kurang(a, b):
     return a - b
 
+def kali(a, b):
+    return a * b
+
+def bagi(a, b):
+    if b == 0:
+       return "Error: tidak bisa dibagi nol"
+    return a / b
+
 def main():
     print("=== KALKULATOR SEDERHANA ===")
     print("1. Penjumlahan (+)")
