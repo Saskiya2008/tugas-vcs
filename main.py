@@ -1,3 +1,9 @@
+def tambah(a, b):
+    return a + b
+
+def kurang(a, b):
+    return a - b
+
 def main():
     print("=== KALKULATOR SEDERHANA ===")
     print("1. Penjumlahan (+)")
