@@ -1,0 +1,70 @@
+from main import main
+
+# Menyimpan riwayat sesi penggunaan
+riwayat_sesi = []
+
+def hitung_pangkat():
+    print("\n--- FITUR TAMBAHAN: PERPANGKATAN ---")
+    angka = float(input("Masukkan angka dasar: "))
+    pangkat = float(input("Masukkan nilai pangkat: "))
+    hasil = angka ** pangkat
+    catatan = f"{angka} ^ {pangkat} = {hasil}"
+    riwayat_sesi.append(catatan)
+    print("Hasil:", hasil)
+
+def hitung_modulus():
+    print("\n--- FITUR TAMBAHAN: SISA BAGI (MODULUS) ---")
+    angka1 = float(input("Masukkan angka pertama: "))
+    angka2 = float(input("Masukkan angka pembagi: "))
+    if angka2 == 0:
+        print("Error: Tidak bisa dibagi nol!")
+        return
+    hasil = angka1 % angka2
+    catatan = f"{angka1} % {angka2} = {hasil}"
+    riwayat_sesi.append(catatan)
+    print("Hasil sisa bagi:", hasil)
+
+def lihat_riwayat():
+    print("\n=== RIWAYAT PERHITUNGAN ===")
+    if not riwayat_sesi:
+        print("Belum ada riwayat perhitungan tambahan.")
+    else:
+        for i, item in enumerate(riwayat_sesi, start=1):
+            print(f"{i}. {item}")
+
+def menu_utama():
+    while True:
+        print("\n========================================")
+        print("   MENU UTAMA KALKULATOR KELOMPOK")
+        print("========================================")
+        print("1. Kalkulator Dasar (Dari main.py)")
+        print("2. Hitung Pangkat (Fitur Tambahan)")
+        print("3. Hitung Sisa Bagi / Modulus (Fitur Tambahan)")
+        print("4. Lihat Riwayat Perhitungan")
+        print("5. Keluar")
+
+        pilih = input("Pilih menu (1-5): ").strip()
+
+        if pilih == '1':
+            main()
+            riwayat_sesi.append("Menjalankan kalkulator dasar (main.py)")
+        elif pilih == '2':
+            hitung_pangkat()
+        elif pilih == '3':
+            hitung_modulus()
+        elif pilih == '4':
+            lihat_riwayat()
+        elif pilih == '5':
+            print("Terima kasih telah menggunakan kalkulator!")
+            break
+        else:
+            print("Pilihan tidak valid, silakan masukkan angka 1 sampai 5.")
+
+        # Konfirmasi looping setelah selesai satu aksi
+        ulang = input("\nKembali ke menu utama? (y/n): ").strip().lower()
+        if ulang != 'y':
+            print("Program selesai. Sampai jumpa!")
+            break
+
+if __name__ == "__main__":
+    menu_utama()
